@@ -1,9 +1,9 @@
 import Alert from "./components/Alert";
 import Navbar from "./components/Navbar";
-import About from "./components/About";
+// import About from "./components/About";
 import TextForm from "./components/TextForm";
 import React, { useState } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+// import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 function App() {
   const [mode, setmode] = useState("light");
@@ -32,25 +32,20 @@ function App() {
   };
 
   return (
-    <Router>
+  
+    <>
       <Navbar mode={mode} toggleMode={toggleMode} />
       <Alert alert={alert} />
       <div className="container">
-        <Routes>
-          <Route
-            exact path="/"
-            element={
               <TextForm
                 heading="Enter Text Here to Analyze"
                 mode={mode}
                 showAlert={showAlert}
               />
-            }
-          />
-          <Route exact path="/About" element={<About />} />
-        </Routes>
+          
+       
       </div>
-    </Router>
+              </>
   );
 }
 
