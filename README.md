@@ -1,2 +1,30 @@
-# TEXTUTILS - REACT
-**TextUtils** is a React-based text utility web application that allows users to easily manipulate and analyze text. It provides useful features such as converting text to uppercase or lowercase, removing extra spaces, copying text to the clipboard, and counting words and characters.  Built with **React.js**, TextUtils offers a simple, clean, and user-friendly interface, making everyday text operations faster and easier.  🚀 **Tech Stack:** React.js, JavaScript, HTML5, CSS3  💡 **Purpose:** To provide quick and efficient text manipulation tools through a responsive and easy-to-use web application.
+# TextUtils - React
+
+TextUtils is a simple and user-friendly text utility web application built with **React.js**. It allows users to easily manipulate and analyze text.
+
+## Features
+- Convert text to Uppercase and Lowercase.
+- Remove extra spaces.
+- Copy text to clipboard.
+- Clear text instantly.
+- Count words and characters.
+- Estimate reading time.
+
+## Technologies Used
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Bootstrap
+
+## Installation
+
+```bash
+git clone https://github.com/AM-AR-CODER/TEXTUTILS---REACT.git
+cd textutils
+npm install
+npm start
+```
+
+## Author
+**AM - AR**
