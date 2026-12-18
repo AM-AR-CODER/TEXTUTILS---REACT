@@ -1,33 +1,17 @@
-import React , {useState} from 'react'
+import React from 'react'
 
 export default function About(props) {
 
-    const [myStyle, setMyStyle] = useState({
-        color : 'black',
-        backgroundColor : 'white'
-    })
+    // const [myStyle, setMyStyle] = useState({
+    //     color : 'black',
+    //     backgroundColor : 'white'
+    // })
     
-    const [btnText, setbtnText] = useState("Enable Dark Mode")
-    const enableMode = ()=>{
-        if(myStyle.color === 'black'){
-            setMyStyle({
-                color: 'white',
-                backgroundColor : 'black'
-            })
-            setbtnText("Disable Dark Mode")
-            
-        }
-        else{
-            setMyStyle({
-                color: 'black',
-                backgroundColor : 'white',
-                border : "1px solid white"
-            })
-            setbtnText("Enable Dark Mode")
-            }
-            
-    }
 
+    let myStyle = {
+      color: props.mode === 'dark'?'white':'#020236',
+      backgroundColor: props.mode === 'dark'?'#020236':'white'
+    }
     
 
   return (
@@ -36,34 +20,32 @@ export default function About(props) {
         <div className="accordion my-4" style={myStyle}>
   <details className="accordion-item" name="accordionExample" open>
     <summary className="accordion-header" style={myStyle}>
-      Accordion Item #1
+      <strong>Analyze your Text</strong>
+
       <svg className="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="m2 5 6 6 6-6"/></svg>
     </summary>
     <div className="accordion-body" style={myStyle}>
-      <strong>This is the first item’s accordion body.</strong> It is shown by default because the <code>open</code> attribute is present. The native <code>&lt;details&gt;</code> element handles all the show/hide logic without any JavaScript. You can put any HTML content within the <code>.accordion-body</code>.
+      TextUtils gives you a quick and efficient way to analyze and format your text. It provides instant word count, character count, and estimated reading time, while letting you convert text to uppercase, lowercase, or title case, remove extra spaces, clear the editor, and copy your formatted text straight to the clipboard.
     </div>
   </details>
   <details className="accordion-item" name="accordionExample">
     <summary className="accordion-header" style={myStyle}>
-      Accordion Item #2
+      <strong>Free to Use</strong>
       <svg className="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="m2 5 6 6 6-6"/></svg>
     </summary>
     <div className="accordion-body" style={myStyle}>
-      <strong>This is the second item’s accordion body.</strong> The <code>name</code> attribute groups this with other accordion items. When you open this item, any other open item in the same group will close automatically.
+      TextUtils is a completely free text analysis tool that delivers instant character and word count statistics with no account, paywall, or installation required. Because all processing happens directly in your browser, it offers a fast and practical way to draft and verify text that has strict word or character limits.
     </div>
   </details>
   <details className="accordion-item" name="accordionExample">
     <summary className="accordion-header" style={myStyle}>
-      Accordion Item #3
+      <strong>Browser Compatibility</strong>
       <svg className="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="m2 5 6 6 6-6"/></svg>
     </summary>
     <div className="accordion-body" style={myStyle}>
-      <strong>This is the third item’s accordion body.</strong> This exclusive accordion behavior is built into the browser—no Bootstrap JavaScript required. Just use matching <code>name</code> attributes on your <code>&lt;details&gt;</code> elements.
+      TextUtils works smoothly across web browsers such as Chrome, Firefox, Safari, and Opera. It is well suited for checking character and word counts across essays, blog posts, books, Facebook posts, PDF documents, and Excel files.
     </div>
   </details>
-</div>
-<div className="container my-3">
-<button className='btn bg-success' onClick={enableMode}>{btnText}</button>
 </div>
 
 </div>

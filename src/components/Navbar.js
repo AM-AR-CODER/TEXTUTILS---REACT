@@ -1,5 +1,5 @@
 import React from 'react'
-// import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 export default function Navbar(props) {
   return (
@@ -15,10 +15,10 @@ export default function Navbar(props) {
         <button type="button" className="btn-close btn-close-white" data-bs-dismiss="drawer" aria-label="Close"></button>
       </div>
       <div className="drawer-body">
-        <a className="navbar-brand" href="#">TextUtils</a>
+        <Link className="navbar-brand" to="/">TextUtils</Link>
         <ul className="navbar-nav me-auto mb-2 md:mb-0">
-          <li className="nav-item"><a className="nav-link active" aria-current="page" href="#">Home</a></li>
-          {/* <li className="nav-item"><Link className="nav-link" to="/about">About</Link></li> */}
+          <li className="nav-item"><Link className="nav-link active" aria-current="page" to="/">Home</Link></li>
+          <li className="nav-item"><Link className="nav-link" to="/about">About</Link></li>
           
         </ul>
         <div className="form-field">
@@ -31,7 +31,6 @@ export default function Navbar(props) {
           <input className="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
           <button className="btn-outline theme-success" type="submit">Search</button>
         </form>
-        
       </div>
     </dialog>
   </div>

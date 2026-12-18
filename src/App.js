@@ -1,12 +1,12 @@
+import React, { useState } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Alert from "./components/Alert";
 import Navbar from "./components/Navbar";
-// import About from "./components/About";
+import About from "./components/About";
 import TextForm from "./components/TextForm";
-import React, { useState } from "react";
-// import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 function App() {
-  const [mode, setmode] = useState("light");
+  const [mode, setMode] = useState("light");
   const [alert, setAlert] = useState(null);
 
   const showAlert = (message, type) => {
@@ -21,31 +21,36 @@ function App() {
 
   const toggleMode = () => {
     if (mode === "light") {
-      setmode("dark");
+      setMode("dark");
       document.body.style.backgroundColor = "#020236";
       showAlert("Dark Mode Has Been Enabled", "success");
     } else {
-      setmode("light");
+      setMode("light");
       document.body.style.backgroundColor = "white";
       showAlert("Light Mode Has Been Enabled", "success");
     }
   };
 
   return (
-  
-    <>
+    <Router>
       <Navbar mode={mode} toggleMode={toggleMode} />
       <Alert alert={alert} />
       <div className="container">
+        <Routes>
+          <Route path="/about" element={<About mode={mode}/>} />
+          <Route
+            path="/"
+            element={
               <TextForm
                 heading="Enter Text Here to Analyze"
                 mode={mode}
                 showAlert={showAlert}
               />
-          
-       
+            }
+          />
+        </Routes>
       </div>
-              </>
+    </Router>
   );
 }
 

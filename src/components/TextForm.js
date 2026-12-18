@@ -32,6 +32,7 @@ export default function TextForm(props) {
   const handleCopy = ()=>{
     var text = document.getElementById("myBox")
     text.select();
+    document.getSelection().removeAllRanges();
     navigator.clipboard.writeText(text.value)  
     props.showAlert("Text Copied" , "success")
   }
@@ -50,17 +51,17 @@ export default function TextForm(props) {
           <label htmlFor="myBox" className="form-label"></label>
           <textarea className="form-control" value={text} style={{background : props.mode==='dark'?'#030341' : 'white' , color : props.mode==='light'?'black':'white'}} onChange={handleOnChange} id="myBox" rows={8}></textarea>
         </div>
-        <button className="btn bg-info my-4" onClick={handleUpperCase}>Convert to UpperCase</button>
-        <button className="btn bg-info my-4 mx-4" onClick={handleLowerCase} >Convert to LowerCase</button>
-        <button className="btn bg-success" onClick={handleClear} >Clear</button>
-        <button className="btn bg-primary mx-4" onClick={handleCopy} >Copy Text</button>
-        <button className="btn bg-danger mx-4" onClick={handleExtraSpaces} >Remove Extra Spaces</button>
+        <button disabled={text.length===0} className="btn bg-info my-4" onClick={handleUpperCase}>Convert to UpperCase</button>
+        <button disabled={text.length===0} className="btn bg-info my-4 mx-4" onClick={handleLowerCase} >Convert to LowerCase</button>
+        <button disabled={text.length===0} className="btn bg-success" onClick={handleClear} >Clear</button>
+        <button disabled={text.length===0} className="btn bg-primary mx-4" onClick={handleCopy} >Copy Text</button>
+        <button disabled={text.length===0} className="btn bg-danger mx-4" onClick={handleExtraSpaces} >Remove Extra Spaces</button>
       </div>
 
     <div className="container" style={{color : props.mode==='light'?'black':'white'}}>
       <h1 className='my-6'>Your Text Summary</h1>
-      <p>{text.split(" ").length} words and {text.length} characters</p>
-      <p>{0.008 * text.split(" ").length} Minutes to Read This Text</p>
+      <p>{text.split(" ").filter((element)=>{return element.length!==0}).length} words and {text.length} characters</p>
+      <p>{0.008 * text.split(" ").filter((element)=>{return element.length!==0}).length} Minutes to Read This Text</p>
       <h2>Preview</h2>
       {text}
     </div>
