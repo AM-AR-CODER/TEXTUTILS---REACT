@@ -1,0 +1,11 @@
+.accordion-header::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-icon {
+  transition: transform 0.8s ease;
+}
+
+details[open] .accordion-icon {
+  transform: rotate(180deg);
+}
